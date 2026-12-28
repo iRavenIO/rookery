@@ -1,0 +1,19 @@
+{
+  "name": "rookery-proof-link",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild client/main.ts --bundle --format=esm --target=es2022 --outfile=dist/client.js",
+    "test": "npm run build && node --experimental-strip-types test.ts"
+  },
+  "dependencies": {
+    "cordis": "4.0.0-rc.16",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.12",
+    "electron": "^45.8.2",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0"
+  }
+}

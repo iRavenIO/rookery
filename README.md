@@ -2,7 +2,7 @@
 
 Rookery is an app for an organization in which each person builds their own automations as apps by talking to an agent, uses them, and shares them with a group if they want.
 
-Nothing is built yet. This repository holds the design.
+The app is not built yet. This repository holds the design and the first proofs.
 
 - Everything is an app, and every app is a [cordis](https://github.com/cordiverse/cordis) plugin.
 - An app is a page, a [Skein](https://github.com/iRavenIO/Skein) flow, its own data and its connections.
@@ -14,12 +14,13 @@ Nothing is built yet. This repository holds the design.
 
 - [The system design](docs/system-design.md), draft 5 of 28 December 2026. Its last section is a review of the draft itself.
 - [The plan](docs/plan.md): seven phases, and [phase 1](docs/phase-1.md) in detail.
+- [Phase 0](docs/phase-0.md): the proofs that ran, and [the research](docs/research/phase-0.md) before them.
 - [Meetings that listen](docs/meetings.md): how Rookery follows a meeting with a Skein flow.
 - [Where Rookery uses Odin](docs/odin-map.md): each repository of Odin, the routes Rookery calls, and what is missing.
 
 ## State
 
-Design only. No code, no release.
+Design, and two proofs in `proofs/` that run. No release.
 
 ## Licence
 

@@ -81,6 +81,7 @@ event   { t: "event", n, name, body }
 ```
 
 5. Every event has a number. After a break the Client follows again from the last number it saw.
+6. From [the research before phase 0](research/phase-0.md): the first frame of each side is a hello with the protocol version and what that side can do; the `Host` header and the `Origin` are checked before the secret; a connection counts only after the Host said `ready`; and the Host can ask the Client, with `{ t: "ask", id, kind, body }` answered by `{ t: "answer", id, value }`. An ask waits, and is asked again when a Client comes back.
 
 ### `odin`
 

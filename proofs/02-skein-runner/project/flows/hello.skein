@@ -1,0 +1,5 @@
+FLOW: Hello
+  SCENARIO: Main
+    THEN greet {input.name}
+    AND pause a moment
+    AND greet {input.name} again
