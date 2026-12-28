@@ -45,7 +45,7 @@ Designed in [phase-1.md](phase-1.md).
 
 **For:** a person makes an app by asking, and undoes it.
 
-1. `plugin-manager`, `git`, `creator`.
+1. `plugin-manager`, `git`, `creator`. Code is written by `agent-claude-code` or `agent-codex` through Aviary where that is possible (see below).
 2. The contract of an app: a page half, a host half, and how it describes itself (its data, its actions as tools, what the person sees now), so any agent can work in any app.
 3. `skein-runner` and the app Flows.
 4. The first apps: Files, Documents, Wiki, Memory, Plugins.
@@ -74,6 +74,24 @@ Designed in [phase-1.md](phase-1.md).
 ## Phase 6: the products of Odin, one at a time
 
 In Odin's order: Vör, Forseti, Gleipnir, Brokkr, Einherjar, Bifröst, Dagr, Mímir, Norn, Kvasir. Each arrives as one thin plugin, and with it what [the system design](system-design.md) names in section 15.
+
+## Coding work goes to Claude Code or Codex, through Aviary
+
+The owner, 28 December 2026. Rookery does not try to be the best coding agent. When an app needs code written (a new plugin, a step of a flow), a plugin hands that work to the person's own Claude Code or Codex.
+
+1. Two agent plugins, `agent-claude-code` and `agent-codex`. They are agents like any other (rule 3), and `creator` can choose one of them.
+2. The agent runs in a closed place that Aviary gives: a virtual machine on a Mac today, a run on a cluster later (Aviary's chart is a preview; Odin's runner takes this role).
+3. **The person's key never enters that place.** It gets a placeholder. Aviary's gateway holds the real key outside and puts it into a request on its way out, after the policy allowed the request. This is how Aviary already works (`gateway/README.md` of the repository `aviary`).
+4. The key is the person's own. It is sealed for that person, and only that person's runs can use it. Nobody else in the organization, and no other plugin, can read it or spend it.
+5. The person signs in to Claude Code or Codex themselves. Rookery offers no sign-in page of its own for them and never sees the key.
+6. Someone without such an account uses an API key through Huginn, with the same plugins.
+
+Limits known today:
+
+1. Aviary needs a Mac with Apple silicon. On Windows and Linux coding work waits for the runner, or uses the API key way with an agent of our own.
+2. Before this is built, the terms of each provider for work done without a person at the keyboard must be read in full. Only summaries were read.
+
+This comes with phase 3, where apps are made, on a Mac. On the runner it comes with Gleipnir in phase 6.
 
 ## The order can change
 
