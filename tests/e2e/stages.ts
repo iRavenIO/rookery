@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { _electron, chromium, type Browser, type ElectronApplication, type Page } from 'playwright-core'
 import { vi } from 'vitest'
@@ -85,9 +85,10 @@ export function desktop(profile: string): Stage {
       return printed
     },
     async open() {
-      const electron = dirname(createRequire(import.meta.url).resolve('electron/package.json'))
+      // In a program of Node this package is the path of Electron. It fetches Electron the first time.
+      const executablePath = createRequire(import.meta.url)('electron') as string
       app = await _electron.launch({
-        executablePath: join(electron, 'dist', await readFile(join(electron, 'path.txt'), 'utf8')),
+        executablePath,
         args: ['--no-sandbox', join(root, 'apps/desktop')],
         env: { ...clean, ROOKERY_PROFILE: profile, ROOKERY_PLAINTEXT_SECRETS: '1' } as Record<string, string>,
       })
