@@ -11,7 +11,7 @@ Rules that hold in every phase:
 
 ## Phase 0: proofs
 
-**For:** finding out early whether the base holds.
+**For:** finding out early whether the base holds. By the owner's word these are the first work of phase 1 and not a phase that waits for a decision; the installation of Rookery's own Odin (repository `iraven-rookery`) goes beside them.
 
 1. A Host and a Client, each a cordis context, with one plugin on each side and one call across the link. The Client runs in Electron's window and in a plain browser.
 2. `skein-runner` runs the quickstart flow of Skein from Node and shows each line as it ends.

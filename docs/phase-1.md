@@ -174,6 +174,12 @@ sequenceDiagram
 4. **The Host dies.** The shell starts it again; the Client connects again and follows from its last number. A turn that was running is marked stopped.
 5. **Two windows.** Both are Clients of one Host and see the same events.
 
+## The installation
+
+Rookery has an Odin of its own, at rookery.iraven.io, like the other products of iRaven. Its page, its values and the steps to install it are in the private repository `iraven-rookery`. The app is developed against it, and the proofs run against the development stack.
+
+The models behind the names the app asks for (`chat`, `chat.fast`, `chat.strong`, `chat.strongest`, `small`) are set in the console of that installation, from MiniMax and Anthropic. The app never names a provider's model.
+
 ## The proof
 
 1. Each plugin has tests in a cordis context of its own, with the services it needs replaced.
@@ -189,4 +195,3 @@ Tools, memory, traces of our own, apps, flows, the profile in Odin, a phone, mor
 
 1. Which loader of cordis reads the list of plugins (`@cordisjs/include` was seen, not read).
 2. Whether the Client is served by the Host from the first day (as written here) or loaded from a file in phase 1.
-3. Which installation of Odin the team develops against.
