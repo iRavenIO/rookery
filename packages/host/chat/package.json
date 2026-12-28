@@ -1,0 +1,18 @@
+{
+  "name": "@iraven/rookery-host-chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@iraven/rookery-host-agents": "0.1.0",
+    "@iraven/rookery-host-session-log": "0.1.0",
+    "@iraven/rookery-host-odin-models": "0.1.0",
+    "@iraven/rookery-host-link": "0.1.0",
+    "@iraven/rookery-contract": "0.1.0",
+    "cordis": "4.0.0-rc.16"
+  }
+}

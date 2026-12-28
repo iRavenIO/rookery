@@ -1,0 +1,33 @@
+{
+  "name": "rookery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["apps/*", "packages/contract", "packages/host/*", "packages/client/*", "profiles/*"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc -p tsconfig.host.json && tsc -p tsconfig.client.json && tsc -p tsconfig.e2e.json",
+    "test": "npm run check && vitest run",
+    "e2e": "npm run build && node scripts/e2e.mjs",
+    "start": "npm run build && electron apps/desktop",
+    "host": "npm run build && node dist/host/main.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "45.8.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

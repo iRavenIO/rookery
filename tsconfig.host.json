@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": ["node"], "lib": ["ESNext"] },
+  "include": ["packages/contract", "packages/host", "profiles/default/src/host.ts", "apps/desktop", "tests/fake-odin", "tests/link", "tests/support.ts"]
+}
