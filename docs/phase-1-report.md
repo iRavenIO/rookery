@@ -42,7 +42,7 @@ The link has all that was asked: a hello from each side with a version, `Host` a
 2. **Who serves the Client** (open question 2): the Host, from the first day.
 3. **The design package** `@iraven/odin-ui` is used. It is on no registry and has no release, and npm cannot install a folder of a repository. So it was packed with `npm pack` from yggdrasil at `8b649ab` and lies in `vendor/` with its licence. To renew it: pack it again, change the name in the packages of the Client, and run `npm install`.
 4. **Tools:** TypeScript, Vite for the page, esbuild for the Host and the shell, Vitest for all tests, `playwright-core` to drive Chrome and Electron.
-5. **The spell checker of Electron is off.** It fetched word lists from a server of Google.
+5. **The spell checker of Electron has no language**, so it is off on Windows and Linux. With one it fetches a word list from a server of Google at the first start. With the change, a start of the app under a proxy that records made no request to the outside.
 
 ## What is not done
 
@@ -86,3 +86,18 @@ On a server: `ROOKERY_ODIN_ADDRESS` and `ROOKERY_ODIN_KEY` sign in without a per
 
 Node 22.24.0, Chrome without a window, Electron 45.8.2 under `xvfb`.
 
+```text
+$ npm test
+ Test Files  19 passed (19)
+      Tests  95 passed (95)
+
+$ npm run e2e
+ Test Files  1 passed (1)
+      Tests  31 passed | 2 skipped (33)
+```
+
+The two that are skipped: the pictures, which run with `ROOKERY_SCREENS=1`, and "two windows see the same answer", which runs in the browser and not in Electron, where the app has one window. Of the 31, 16 ran in Chrome against the Host alone and 15 in Electron. 21 of the 95 are the tests of the link. A fresh clone with `npm ci` gave the same numbers just before the last change, which was the spell checker.
+
+What the end to end tests walk through, in both places: a wrong address and a wrong key, signing in, a question from Home answered in pieces, choosing a model, stopping halfway (and the request closed at Odin), closing and starting again, both chats read, the cost, 429, a limit reached, a broken stream, a killed Host, no network, 401, every page at 390 pixels with no text under 12, and the key in no file and no output. In Electron the shell starts the killed Host again and the window follows on. In the browser the test starts it.
+
+By hand: `npm start` opened the app; without a keychain the key was not kept and was asked for again; the Host ended when the shell was killed.

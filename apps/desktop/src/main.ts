@@ -65,8 +65,7 @@ function makeWindow() {
     title: 'Rookery',
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,
-    // The spell checker of Electron would fetch its word lists from Google.
-    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, spellcheck: false },
+    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true },
   })
   made.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   made.webContents.on('will-navigate', (event, url) => {
@@ -105,6 +104,8 @@ else {
     else child.kill()
   })
   void app.whenReady().then(() => {
+    // A spell checker with a language fetches its word list from Google, even when it is switched off.
+    session.defaultSession.setSpellCheckerLanguages([])
     session.defaultSession.setPermissionRequestHandler((_, __, answer) => answer(false))
     if (process.env['ROOKERY_PLAINTEXT_SECRETS'] === '1') safeStorage.setUsePlainTextEncryption(true)
     startHost(new Keychain(join(profile, 'shell', 'secrets.json'), safeStorage))
