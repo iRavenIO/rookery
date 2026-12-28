@@ -1,6 +1,6 @@
 # The plan
 
-28 December 2026. Seven phases. Phases 0 to 4 need nothing new from Odin beyond one small thing in phase 1. Phases 5 and 6 move at Odin's pace. Each phase ends with something a person can use and a proof that it works.
+28 December 2026. Seven phases. Phases 0 and 1 are done. Phases 2 to 4 need nothing new from Odin. Phases 5 and 6 move at Odin's pace. Each phase ends with something a person can use and a proof that it works.
 
 Rules that hold in every phase:
 
@@ -31,6 +31,8 @@ Designed in [phase-1.md](phase-1.md).
 
 **For:** an agent that does work, and a way to write another one.
 
+0. Before anything else: one profile directory for each person, so nobody sees another person's chats (system design, section 12).
+
 1. `tools`: the registry and the pipeline (before, run, after), with the file tools and web search.
 2. `context`: the fixed order of a turn, counting, and making a long session short.
 3. `helpers`: a part of the work in a context of its own.
@@ -46,7 +48,7 @@ Designed in [phase-1.md](phase-1.md).
 **For:** a person makes an app by asking, and undoes it.
 
 1. `plugin-manager`, `git`, `creator`. Code is written by `agent-claude-code` or `agent-codex` through Aviary where that is possible (see below).
-2. The contract of an app: a page half, a host half, and how it describes itself (its data, its actions as tools, what the person sees now), so any agent can work in any app.
+2. The contract of an app: the page in Brokkr's proposed form (`app.json`), an optional host half, and how it describes itself (its data, its actions as tools, what the person sees now), so any agent can work in any app.
 3. `skein-runner` and the app Flows.
 4. The first apps: Files, Documents, Wiki, Memory, Plugins.
 
@@ -57,7 +59,7 @@ Designed in [phase-1.md](phase-1.md).
 **For:** the same harness on a second computer, on a server and on a phone.
 
 1. The profile in the person's space, and the lease.
-2. `place`, and a Host started as a server of its own.
+2. `place`, and a Host started as a server of its own. Odin's runner keeps no Host ([system design](system-design.md), section 7).
 3. `narrow`: the Client in one column.
 
 **Proof:** a session begun on a desktop is continued from a phone against a Host on a server. **Needs:** nothing new.
@@ -73,14 +75,16 @@ Designed in [phase-1.md](phase-1.md).
 
 ## Phase 6: the products of Odin, one at a time
 
-In Odin's order: Vör, Forseti, Gleipnir, Brokkr, Einherjar, Bifröst, Dagr, Mímir, Norn, Kvasir. Each arrives as one thin plugin, and with it what [the system design](system-design.md) names in section 15.
+In Odin's order: Vör, Forseti, Gleipnir, Brokkr, Einherjar, Bifröst, Dagr, then Mímir and Norn if their trials are won, and a model on the device after a design of its own. Each arrives as one thin plugin. What each gives, what it leaves out and how many days its own design counts are in sections 4 and 15 of [the system design](system-design.md).
+
+Two things need no new product and can come earlier: a group's Wiki on shared spaces of Muninn, and the report that tidies a person's memory (4 days in Muninn).
 
 ## Coding work goes to Claude Code or Codex, through Aviary
 
 The owner, 28 December 2026. Rookery does not try to be the best coding agent. When an app needs code written (a new plugin, a step of a flow), a plugin hands that work to the person's own Claude Code or Codex.
 
 1. Two agent plugins, `agent-claude-code` and `agent-codex`. They are agents like any other (rule 3), and `creator` can choose one of them.
-2. The agent runs in a closed place that Aviary gives: a virtual machine on a Mac today, a run on a cluster later (Aviary's chart is a preview; Odin's runner takes this role).
+2. The agent runs in a closed place: Aviary's virtual machine on a Mac today, and a run of Gleipnir when it works. Gleipnir starts a harness by its recipe, which is Aviary's agent definition, and Claude Code is the one recipe tried in a pod so far.
 3. **The person's key never enters that place.** It gets a placeholder. Aviary's gateway holds the real key outside and puts it into a request on its way out, after the policy allowed the request. This is how Aviary already works (`gateway/README.md` of the repository `aviary`).
 4. The key is the person's own. It is sealed for that person, and only that person's runs can use it. Nobody else in the organization, and no other plugin, can read it or spend it.
 5. The person signs in to Claude Code or Codex themselves. Rookery offers no sign-in page of its own for them and never sees the key.
