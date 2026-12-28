@@ -116,25 +116,25 @@ Not used by the app. The organization installs Odin with it. Every addition Rook
 
 ## Every need of the harness has a product of Odin
 
-Odin was designed to give a harness everything it needs. Design 04 of the workspace lists 86 capabilities and names the product that owns each. Rookery follows that list: **what a product of Odin owns is built in Odin first and then used.** Rookery holds a thin plugin that calls the product, and that plugin is absent until the product works. Rookery builds no stand-in. The lines below that begin "Until it exists" were written before this rule: read each as "waits for the product".
+Odin was designed to give a harness everything it needs. Design 04 of the workspace lists 86 capabilities and names the product that owns each. Rookery follows that list: **what a product of Odin owns is built in Odin first and then used.** Rookery holds a thin plugin that calls the product, and that plugin is absent until the product works. Rookery builds no stand-in.
 
 The numbers are the rows of design 04.
 
 1. **Huginn** (rows 1 to 9, 34, 66, 74, 77, 78, 80, 81): every model call, the choice of a model by task, streaming, structured output, effort, pictures, sound, ceilings, batch calls, the caches on the server. Plugin: `odin.models`. Rookery keeps no provider, no price and no routing of its own.
 2. **Sleipnir** (rows 10 to 20, 22 to 29, 35, 59, 71, 76): the loop of an agent that Odin runs itself. Rookery has a loop of its own, in Node (plugins `agent`, `context`, `tools`, `helpers`, `session-log`), and does not share a format with Sleipnir. When a person's harness moves to a server, the same Host runs there, in Gleipnir. Rookery can later start a Sleipnir agent for work that needs no desktop.
 3. **Muninn** (rows 13, 26, 41, 43, 70, 79): where sessions are kept, large results by reference, memory, grounding on the person's files, the files an agent made. Plugins: `odin.space`, `memory`.
-4. **Einherjar** (rows 21, 45, 67, 68): the definition of an agent in three layers (the organization, the profile, the person), standing instructions, templates and sharing of profiles. Plugin: `agents`. The agents a person sees in Rookery, and an expert such as Susu in a meeting, are profiles. Until it exists: profile files in the profile repository, and the organization's layer in a document of Odin.
-5. **Brokkr** (rows 25, 33, 37 to 40): skills, plugins as bundles, tools an organization defines, tools found only when needed, document skills. Plugins: `library`, `skills`. Until it exists: an index file in a shared space. Issue 14.
-6. **Mímir** (rows 44, 45, 78, 79): a knowledge graph that knows when a fact was true, and the organization's shared knowledge, read-only for people. Plugin: `knowledge`; the app Wiki for a group stands on it. Until it exists: search in a shared space of Muninn.
-7. **Norn** (rows 42, 64, 65): memory tidied over time, a better profile proposed from scored runs, two versions tried side by side. Plugin: `curator`. Until it exists: the plugin tidies skills and memory on the desktop and proposes, and the person approves.
-8. **Bifröst** (rows 35, 46 to 48, 72): a person's accounts at outside services, tokens kept sealed, a catalogue the organization switches on, MCP with OAuth, and surfaces in chat tools. Plugin: `connections`. Until it exists: tokens on the desktop. Issue 16.
-9. **Forseti** (rows 19, 49 to 53): permission modes, allow and deny rules for each tool, approval before a chosen action, guardrails, masking, defence against hidden instructions. Plugin: `approvals`, which only applies the policy it is given. Until it exists: one document of Odin. Issue 17.
+4. **Einherjar** (rows 21, 45, 67, 68): the definition of an agent in three layers (the organization, the profile, the person), standing instructions, templates and sharing of profiles. Plugin: `odin.agents`. The agents a person sees in Rookery, and an expert such as Susu in a meeting, are profiles.
+5. **Brokkr** (rows 25, 33, 37 to 40): skills, plugins as bundles, tools an organization defines, tools found only when needed, document skills. Plugin: `odin.library`. Issue 14.
+6. **Mímir** (rows 44, 45, 78, 79): a knowledge graph that knows when a fact was true, and the organization's shared knowledge, read-only for people. Plugin: `odin.knowledge`; the app Wiki for a group stands on it.
+7. **Norn** (rows 42, 64, 65): memory tidied over time, a better profile proposed from scored runs, two versions tried side by side. Plugin: `odin.improve`.
+8. **Bifröst** (rows 35, 46 to 48, 72): a person's accounts at outside services, tokens kept sealed, a catalogue the organization switches on, MCP with OAuth, and surfaces in chat tools. Plugin: `odin.connections`. Issue 16.
+9. **Forseti** (rows 19, 49 to 53): permission modes, allow and deny rules for each tool, approval before a chosen action, guardrails, masking, defence against hidden instructions. Plugin: `odin.policy`. Issue 17.
 10. **Saga** (rows 20, 52, 54, 60 to 63, 66): a trace of every run, replay, evaluations, the person's thumbs up or down, the audit record, cost by person and run. Plugin: `odin.traces`. A thumb in a chat is `POST /saga/v1/scores`.
-11. **Dagr** (rows 56 to 59): runs on a schedule, on an event, in the background with a notice. Plugin: `schedule`. Until it exists: only while the desktop is on. Issue 15.
-12. **Gleipnir** (rows 28, 30 to 32): the shell, code in a closed place, a browser and a computer driven by an agent. Plugins: `shell`, `browser`. Until it exists: on the person's computer, without a closed place. Issue 15.
-13. **Vör**: the ledger that takes the records of every device and every run and keeps them unchanged. Plugin: `odin.ledger`, which sends what Rookery did on this computer. Until it exists: the session log.
+11. **Dagr** (rows 56 to 59): runs on a schedule, on an event, in the background with a notice. Plugin: `odin.schedule`. Issue 15.
+12. **Gleipnir** (rows 28, 30 to 32): the shell, code in a closed place, a browser and a computer driven by an agent. Plugin: `odin.runs`. Issue 15.
+13. **Vör**: the ledger that takes the records of every device and every run and keeps them unchanged. Plugin: `odin.ledger`, which sends what Rookery did on this computer.
 14. **Heimdall** (row 55): an agent acting for a person with a narrow, short-lived token. Plugin: `odin`. Issue 3 and the later part of issue 6.
-15. **Kvasir** (rows 82 to 86, the next version of Odin): a small model for a task or a person, and an app that downloads a model and runs it on the device. Rookery is that app: plugin `local-models`, reached through Huginn like any other model (row 86).
+15. **Kvasir** (rows 82 to 86, the next version of Odin): a small model for a task or a person, and an app that downloads a model and runs it on the device. Rookery is that app: plugin `odin.device-models`, reached through Huginn like any other model (row 86).
 16. **Draupnir and Yggdrasil** (rows 69, 70): the chat and the files of an agent in a browser. Rookery's Client is their counterpart on the desktop and shares their design package.
 17. **Skein** (row 40): outside Odin by the owner's word. Plugin: `skein-runner`.
 
