@@ -37,8 +37,8 @@ flowchart TB
     built[Heimdall, Huginn, Muninn, Saga, Odin]
     tocome[Vör, Forseti, Gleipnir, Brokkr, Einherjar, Bifröst, Dagr, Mímir, Norn, Kvasir]
   end
-  win <-->|gateway| host
-  phone <-->|gateway| host
+  win <-->|link| host
+  phone <-->|link| host
   r --> skein
   host --- prof
   o --> built
@@ -87,7 +87,7 @@ Five groups of plugins. This is the whole kernel.
 
 1. `shell`: the few lines that start cordis and load the profile. On a desktop it also opens the window. It holds no feature.
 2. `profile`: reads the profile directory, loads its plugins, writes the person's changes back.
-3. `gateway`: section 6.
+3. `link`: section 6.
 4. `place`: says what this Host has where it runs (section 7).
 
 **2. The loop**
@@ -118,9 +118,9 @@ Five groups of plugins. This is the whole kernel.
 
 The first apps (Chats, Flows, Files, Documents, Wiki, Memory, Plugins) are ordinary apps that ship with the core. They are made the way a person's app is made.
 
-## 6. The gateway
+## 6. The link
 
-The only way between a Client and a Host.
+The only way between a Client and a Host. It is a connection inside the app, between the window and the harness. It is not a service, it is not installed anywhere, and it has nothing to do with Odin's own gateway for models (Huginn): the Host calls Odin directly, with Odin's library.
 
 1. **Calls.** A Client plugin calls a method of a Host service by name, with named arguments checked against a schema. A Host service says which methods a Client may call. Everything else is closed.
 2. **Streams.** A call can answer with a stream: the words of a model, the lines of a run. Either side can cancel it.
@@ -168,7 +168,7 @@ apps/<app-id>/
   .runs/         what each run leaves; not in git
 ```
 
-1. The page half talks only to its own host half, through the gateway. That is why the page opens on a phone and why the Host can be elsewhere.
+1. The page half talks only to its own host half, through the link. That is why the page opens on a phone and why the Host can be elsewhere.
 2. An app without a flow has no `skein.toml`. An app without a page has no `client/`.
 3. An app keeps its data in the person's space through `odin.space`: tables for rows, files for the rest. It names the version of its data.
 4. The agent changes any part by request. Each request is one commit.
