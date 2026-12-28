@@ -1,0 +1,12 @@
+{
+  "name": "@iraven/rookery-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "dependencies": {
+    "@iraven/rookery-host-place": "0.1.0"
+  },
+  "main": "../../dist/shell/main.cjs",
+  "productName": "Rookery"
+}
