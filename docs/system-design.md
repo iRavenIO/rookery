@@ -70,6 +70,8 @@ One contract, used by the window, by a phone and later by a Client far from a Ho
 
 Each line is one plugin, or a small group. A plugin gives a service, and names the services it needs; cordis starts it when they are there and stops it when one goes.
 
+**The rule.** Odin was made to give a harness everything it needs. A plugin of the kernel is the local face of one product of Odin: it calls the product where the product is built, and does the work on this computer behind the same service where the product is only designed. [Where Rookery uses Odin](odin-map.md) names the product behind each plugin. The formats of a session and of a run are shared with Sleipnir, so that a run can move to a server.
+
 **Host**
 
 1. `profile`: reads the profile directory, loads its rows, writes the person's changes back.
@@ -79,7 +81,7 @@ Each line is one plugin, or a small group. A plugin gives a service, and names t
 5. `agent`: the loop of one turn: build the context, call the model, run the tools, go on.
 6. `context`: what goes into a turn, and how a long session is made short.
 7. `tools`: a registry and one pipeline: before, run, after. `approvals` stands in the "before".
-8. `skills`, `memory`, `helpers` (a part of the work given to another agent), `schedule`.
+8. `skills`, `memory`, `helpers` (a part of the work given to another agent), `schedule`, `agents` (profiles), `knowledge`, `curator`, `local-models`.
 9. `plugin-manager`: install, update, remove, switch on and off; restores the profile when an install fails.
 10. `creator`: the way the agent writes a plugin or an app, checks it and installs it.
 11. `git`: section 9.
