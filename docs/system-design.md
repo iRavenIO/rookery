@@ -18,7 +18,7 @@ All settled by the owner on 28 December 2026.
 5. **Skein stays a tool of its own.** Rookery runs it locally through one core plugin, the way a person runs it in a terminal.
 6. **Every addition to Odin is switched on by configuration** and changes nothing for an installation that leaves it off.
 7. **Shared spaces and groups stay in the administrator's hands.** The administrator can delegate one group or one space to a person.
-8. **The harness runs on the desktop now** and must be movable to a server for each person later. A phone is a second Client of the same Host.
+8. **The harness runs on the desktop now** and must be movable to a server for each person later. Moving means running the same Host, unchanged, on a server: as a server of its own, or inside Odin's runner (Gleipnir), which runs any program. A phone is a second Client of the same Host.
 9. **Security is not a concern of the first version.** Section 16 says where this comes back.
 
 ## 3. The shape
@@ -95,7 +95,7 @@ Each of these plugins is absent until its product works. The app shows the tile 
 
 1. `shell`, `gateway`, `profile`: sections 3 and 4.
 2. The Client: `layout`, `look` (Odin's design package), `home`, `narrow`, and the pages of the apps.
-3. `agent`, `context`, `tools`, `session-log`: the loop on the desktop. Design 04 gives the loop to Sleipnir; by decision 3 the desktop's loop is written here, in Node. It follows the format that Odin specifies for a session and a run and adds no field of its own, so a run can move to Sleipnir on a server.
+3. `agent`, `context`, `tools`, `session-log`: the loop. It is Rookery's own, in Node, on the desktop and on a server alike. Odin does not run it and does not need to understand it.
 4. `plugin-manager`, `creator`, `git`: how a person's own apps are made, installed and undone on this computer.
 5. `skein-runner`: section 7. Skein is outside Odin by the owner's word.
 
@@ -214,7 +214,7 @@ The Client as a web page, opened from the Host on the desktop. It needs the desk
 
 Odin builds its services one after the other (`docs/plan-services.md` of its workspace: Vör, Forseti, Gleipnir, Brokkr, Einherjar, Sleipnir, Bifröst, Dagr, Mímir, Norn, Kvasir). Rookery grows in the same order. A stage begins when its product passes its proof in Odin.
 
-**Stage 0: Odin as it is built today, with two small additions.** Needs sign-in from a desktop program (issue 3) and the library `odin-js` for it (issue 13), and the format of a session and a run (issue 32).
+**Stage 0: Odin as it is built today, with two small additions.** Needs sign-in from a desktop program (issue 3) and the library `odin-js` for it (issue 13).
 
 1. Sign in. See the organization's name and look.
 2. Talk to an agent that uses the models of the organization, with the file tools, web search and MCP servers without OAuth.
@@ -230,10 +230,10 @@ Odin builds its services one after the other (`docs/plan-services.md` of its wor
 
 1. Vör: the record of what agents did on this computer.
 2. Forseti: the organization's rules for tools and approvals.
-3. Gleipnir: a shell, code and a browser in a closed place; a flow that runs without the desktop.
+3. Gleipnir: a shell, code and a browser in a closed place; a flow that runs without the desktop; and the person's Host itself on a server.
 4. Brokkr: skills, and sharing an app with a group.
 5. Einherjar: agents as profiles of the organization, and an expert in a meeting.
-6. Sleipnir: a run that moves from the desktop to a server.
+6. Sleipnir: agents that Odin itself runs on a server, for work that needs no desktop. Rookery's own Host moves to a server through Gleipnir, at step 3.
 7. Bifröst: the person's accounts at outside services, for the agent.
 8. Dagr: runs on time and on an event.
 9. Mímir: the shared knowledge of a group.
@@ -243,7 +243,7 @@ Odin builds its services one after the other (`docs/plan-services.md` of its wor
 ## 15. What is asked of Odin and of Skein
 
 1. Odin, the built products: issues 3 to 13, 18 and 38 of its workspace.
-2. Odin, the products to come: issues 14 to 17 and 32 to 37, each tied to the research and design issue of its product (21 to 31).
+2. Odin, the products to come: issues 14 to 17 and 33 to 37, each tied to the research and design issue of its product (21 to 31).
 3. Skein: issues 10 to 16 of its workspace.
 
 ## 16. Review of this draft
@@ -251,7 +251,7 @@ Odin builds its services one after the other (`docs/plan-services.md` of its wor
 1. **Rookery is only as far as Odin.** Eleven products are still to be built, one at a time. After stage 0 the app grows at Odin's pace and no faster. This is the cost of decision 0, and it buys one thing: nothing is built twice.
 2. **The order of Odin is not the order a person would wish.** What a team asks for first is sharing an app (Brokkr, fourth) and the agent reaching Jira, Slack and mail (Bifröst, seventh). The order was set for Aviary and for the runner. Whether Rookery's needs should move a product forward is the owner's to decide.
 3. **Stage 0 has no approvals from the organization and no closed place.** The agent writes files and an app's code on the person's computer with the person's rights, and a shell is not offered at all until Gleipnir. Decision 9 accepts this for now.
-4. **The loop on the desktop is the one thing written here that Odin also owns.** It is safe only if the shared format (issue 32) is written before the loop is. Otherwise the desktop and Sleipnir drift apart and a run can never move.
+4. **A Host on a server is the same program.** The Host never draws and is reached only through the gateway, so it can run without a window. What it needs there: the profile from the person's space, an address for the gateway, and Skein in the same box. What it loses there: the person's local folders and local programs.
 5. **cordis says its API is not stable**, and whether it runs unchanged in a browser was not tried.
 6. **Skein does not run on Windows.** Decision 4 cannot be met until this is settled.
 7. **An environment of Python for each app** costs disk and time.
