@@ -18,3 +18,7 @@ Nothing is built yet. This repository holds the design.
 ## State
 
 Design only. No code, no release.
+
+## Licence
+
+Copyright 2026 iRaven. This repository is published so that it can be read. It is under the [PolyForm Strict License 1.0.0](LICENSE.md): any noncommercial purpose is permitted, and commercial use, distribution and changed versions are not.
