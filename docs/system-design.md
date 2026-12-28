@@ -93,7 +93,7 @@ Five groups of plugins. This is the whole kernel.
 **2. The loop**
 
 1. `session-log`: an append-only log of every session. The messages a model sees are derived from it and never stored apart.
-2. `agent`: one turn: build the context, call the model, run the tools, go on. It can be steered and stopped.
+2. `agents`: an agent is a plugin. The kernel gives the parts as services and keeps a registry; an agent of any shape puts them together. One small agent ships with the core.
 3. `context`: what goes into a turn, in one fixed order so the provider's cache holds, and how a long session is made short.
 4. `tools`: a registry and one pipeline: before, run, after. A plugin adds a tool; `odin.policy` stands in the "before" when it is there.
 5. `helpers`: a part of the work given to another agent with a context of its own.

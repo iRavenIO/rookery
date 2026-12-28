@@ -13,6 +13,7 @@ Nothing is built yet. This repository holds the design.
 ## Read
 
 - [The system design](docs/system-design.md), draft 5 of 28 December 2026. Its last section is a review of the draft itself.
+- [The plan](docs/plan.md): seven phases, and [phase 1](docs/phase-1.md) in detail.
 - [Meetings that listen](docs/meetings.md): how Rookery follows a meeting with a Skein flow.
 - [Where Rookery uses Odin](docs/odin-map.md): each repository of Odin, the routes Rookery calls, and what is missing.
 
