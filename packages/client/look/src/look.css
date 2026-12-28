@@ -1,0 +1,51 @@
+@import '@iraven/odin-ui/tokens.css';
+@source '../../';
+
+/* The ground of Rookery: bark. The design package holds every other value. */
+:root,
+[data-theme='light'] {
+  --color-background: #ffffff;
+  --color-frame: #efe4d6;
+  --color-card: #faf6f1;
+  --color-surface-raised: #faf6f1;
+  --color-field: #ffffff;
+  --color-border: #e2d5c5;
+  --color-line-raised: #e2d5c5;
+  --color-line-control: #857362;
+  --color-text: #21160d;
+  --color-text-muted: #57483a;
+  --color-text-3: #66564a;
+  --color-chosen: #e9dccb;
+  --color-chosen-hover: #e2d5c5;
+  --color-link: #21160d;
+  --color-focus: #21160d;
+  --color-quiet: rgba(133, 115, 98, 0.1);
+  --color-quiet-hover: rgba(133, 115, 98, 0.18);
+  --color-quiet-pressed: rgba(133, 115, 98, 0.28);
+  --color-well: rgba(133, 115, 98, 0.1);
+}
+
+:root {
+  --shadow-menu: none;
+  --shadow-dialog: none;
+  --size-tile: 72px;
+  --tile-sea: #9cc7ea;
+  --tile-slate: #b9c7ce;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scrollbar-gutter: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}

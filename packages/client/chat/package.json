@@ -1,0 +1,19 @@
+{
+  "name": "@iraven/rookery-client-chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "dependencies": {
+    "@iraven/rookery-client-link": "0.1.0",
+    "@iraven/rookery-client-layout": "0.1.0",
+    "@iraven/rookery-contract": "0.1.0",
+    "cordis": "4.0.0-rc.16",
+    "@iraven/odin-ui": "file:../../../vendor/iraven-odin-ui-0.0.0-8b649ab.tgz",
+    "react": "^19.3.1",
+    "lucide-react": "^1.94.0"
+  }
+}
