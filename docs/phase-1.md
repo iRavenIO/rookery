@@ -1,6 +1,6 @@
 # Phase 1: a person and a model
 
-Design, 28 December 2026. Nothing is built. Checked for this page: cordis 4.0.0-rc.16 (`Context`, `Service`, `ctx.plugin`, `ctx.inject`, `ctx.provide`), `odin-js` 0.6.1 (`new Odin({ baseUrl, key })`, `odin.huginn.openai()`), and the routes of Heimdall, Huginn and Odin in their OpenAPI files. Not checked: Electron's current version and its child-process API, which are named from memory.
+Design, 28 December 2026. It is built: [the report](phase-1-report.md) says what works and where the code differs from this page. Checked for this page: cordis 4.0.0-rc.16 (`Context`, `Service`, `ctx.plugin`, `ctx.inject`, `ctx.provide`), `odin-js` 0.6.1 (`new Odin({ baseUrl, key })`, `odin.huginn.openai()`), and the routes of Heimdall, Huginn and Odin in their OpenAPI files. Not checked: Electron's current version and its child-process API, which are named from memory.
 
 ## What a person can do at the end
 
