@@ -37,10 +37,9 @@ flowchart LR
 A service that runs for as long as the meeting does. In Rookery it is a plugin of the harness; a flow that runs alone can start the same thing with `SERVE` in its `BACKGROUND`.
 
 - **Capture.** The microphone is the person. The sound of the computer is everybody else. That split alone already separates "me" from "them" without any model.
-- **Speech to text** is a seam with several providers, each a plugin:
-  1. Apple's on-device model on a Mac with macOS 26. Nothing leaves the computer. Its launch list of languages has no Persian.
-  2. A model outside, reached through Huginn or with the person's own key, for Persian and for other systems. The sound leaves the computer, and the meeting page says so before it starts.
-  3. A small model that Skein serves locally, where one is good enough.
+- **Speech to text** is a seam with providers, each a plugin. Rookery runs the same on Mac, Windows and Linux, so no provider is a model of one system:
+  1. Odin, when Huginn has the door for speech. The sound leaves the computer and goes to the organization's own server.
+  2. A local model that runs on all three systems. Nothing leaves the computer.
 - **Who speaks.** Labels are stable within one meeting (`speaker 1`, `speaker 2`). A person can name a label once. Voice prints, if they are ever kept, stay on the person's computer.
 - **The transcript log** is one append-only file for the meeting. Each record has a number, a start and an end time, a speaker label and the text. A record is written once and never changed; a correction is a new record that names the one it replaces.
 
@@ -96,7 +95,7 @@ Its notes are shown apart from the people's words, with its name and role, so no
 
 ## What the person sees
 
-- Before: which language, which provider, and whether the sound leaves this computer.
+- Before: which provider, and whether the sound leaves this computer.
 - During: the words as they come, who said them, the notes, and the expert's notes beside them.
 - A line that everyone in the meeting was told that it is written down. This is not a setting.
 - After: the full text, the summary, the decisions, the tasks, and a draft of a message. The person sends it.
@@ -110,6 +109,6 @@ Its notes are shown apart from the people's words, with its name and role, so no
 
 ## What was checked
 
-Read in the source of Skein: services of a run and `SERVE` (docs 17 and 20), the cap of `GO` (`AT MOST n TIMES`, problem `P013`), `WAIT` with `begin` and `check` and its poll (docs 03), and the store of a driver (docs 08). Read about Apple's speech API: the developer documentation and a write-up of its launch languages.
+Read in the source of Skein: services of a run and `SERVE` (docs 17 and 20), the cap of `GO` (`AT MOST n TIMES`, problem `P013`), `WAIT` with `begin` and `check` and its poll (docs 03), and the store of a driver (docs 08).
 
-Not checked: whether a value from one pass of a `GO` loop can be read in the next; the journal at several hundred passes; today's list of Apple's languages; any model for Persian speech. Nothing was run.
+Not checked: whether a value from one pass of a `GO` loop can be read in the next; the journal at several hundred passes; which local speech model to use; how the sound of the computer is captured on each of the three systems. Nothing was run.
