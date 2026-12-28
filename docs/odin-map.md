@@ -116,7 +116,7 @@ Not used by the app. The organization installs Odin with it. Every addition Rook
 
 ## Every need of the harness has a product of Odin
 
-Odin was designed to give a harness everything it needs. Design 04 of the workspace lists 86 capabilities and names the product that owns each. Rookery follows that list: **a plugin of the kernel is the local face of one product of Odin.** Where the product is built, the plugin calls it. Where it is only designed, the plugin does the work on the person's computer behind the same service, and hands it over when the product arrives. Nothing in Rookery is designed as if Odin would never have it.
+Odin was designed to give a harness everything it needs. Design 04 of the workspace lists 86 capabilities and names the product that owns each. Rookery follows that list: **what a product of Odin owns is built in Odin first and then used.** Rookery holds a thin plugin that calls the product, and that plugin is absent until the product works. Rookery builds no stand-in. The lines below that begin "Until it exists" were written before this rule: read each as "waits for the product".
 
 The numbers are the rows of design 04.
 
@@ -144,4 +144,4 @@ The numbers are the rows of design 04.
 2. A person cannot read their own traces through the API. The app Traces is built on the session log first.
 3. Prompts can live in Saga from the first day.
 4. The design package of Odin can be the look of the Client.
-5. The kernel is not twenty plugins of our own invention. Each is the local face of a product of Odin, and the session and run formats are shared with Sleipnir.
+5. The kernel of Rookery is small: the shell and the gateway, the Client, the loop on the desktop, the making of a person's own apps, and the Skein runner. Everything else is Odin's and waits for Odin.
