@@ -11,7 +11,7 @@ What a signed-in person's application may do today is narrow, and it decides mos
 Used by the plugin `odin` (sign-in) and `odin.people`.
 
 1. **Sign-in.** `GET /heimdall/authorize`, `POST /heimdall/token`, `POST /heimdall/revoke`, `GET /heimdall/logout`, and the discovery document `/heimdall/.well-known/openid-configuration`. Authorization code with PKCE; the refresh token renews the session.
-2. **Who I am.** `GET /heimdall/userinfo` and `GET /heimdall/v1/me`. The token carries `own_app` when the client is marked as the installation's own (`heimdall/internal/sess/sess.go`).
+2. **Who I am.** `GET /heimdall/userinfo` and `GET /heimdall/v1/me`. Both refuse a key of the person's own: the first takes no key, the second asks a key for `act_for_user`, which such a key cannot hold (`heimdall/internal/auth/routes.go`, `heimdall/internal/domain/scopes.go`). Found while phase 1 was built. The token carries `own_app` when the client is marked as the installation's own (`heimdall/internal/sess/sess.go`).
 3. **A key of the person's own.** `POST /heimdall/v1/me/keys` makes a key that acts as the caller and needs a recent sign-in. It is the only credential that can hold `saga.ingest` for a person today.
 4. **Rookery as a client.** An administrator registers it with `POST /heimdall/v1/clients`, kind public, direct, `own_app: true`.
 

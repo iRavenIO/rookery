@@ -19,6 +19,7 @@ async function start({ values = new Map<string, string>(), files = {}, config = 
 }
 async function fake(port = 0): Promise<FakeOdin> {
   const odin = await fakeOdin(port)
+  odin.tellsWho = true
   onTestFinished(() => odin.close())
   return odin
 }
@@ -50,6 +51,21 @@ test('a wrong key, a text that is no key, and an address without Odin are refuse
   await expect(signIn(link, 'wrong')).rejects.toThrow('Odin does not accept this key.')
   await expect(signIn(link, 'two words')).rejects.toThrow('This is not a key.')
   expect(values.size).toBe(0)
+})
+
+test('a key signs in where Odin does not say whose it is, as it is today', async () => {
+  const server = await fake()
+  server.tellsWho = false
+  const { link, odin } = await start()
+  await link.call('odin.connect', { address: server.url })
+  const state = await signIn(link)
+  expect(state).toMatchObject({ signedIn: true })
+  expect(state).not.toHaveProperty('me')
+  await link.call('odin.signOut')
+  await expect(signIn(link, 'wrong')).rejects.toThrow('Odin does not accept this key.')
+  server.mayCall = false
+  await expect(signIn(link)).rejects.toThrow('Make one with the scope huginn.call.')
+  expect(odin.state().signedIn).toBe(false)
 })
 
 test('an address is made whole, and a key never travels without protection', () => {

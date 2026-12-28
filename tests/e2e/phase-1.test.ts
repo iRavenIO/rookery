@@ -47,7 +47,7 @@ describe.each([
     expect(page.url()).not.toContain('secret')
   })
 
-  test('connects, signs in with a key, and shows the organization and the person', async () => {
+  test('connects, signs in with a key, and shows the organization', async () => {
     await page.getByLabel(/Address/).fill(`${odin.url}/wrong`)
     await page.getByRole('button', { name: 'Continue' }).click()
     await page.getByText('There is no Odin at this address.').waitFor()
@@ -58,7 +58,7 @@ describe.each([
     await page.getByText('Odin does not accept this key.').waitFor()
     await page.getByLabel('Your key').fill(KEY)
     await page.getByRole('button', { name: 'Sign in' }).click()
-    await page.getByRole('heading', { name: 'Hello, Ada Lovelace' }).waitFor()
+    await page.getByRole('heading', { name: 'Hello' }).waitFor()
     await page.getByText('iRaven', { exact: true }).waitFor()
     expect(await page.getByRole('navigation', { name: 'Apps' }).getByRole('button').allTextContents()).toEqual(['Chats', 'Settings'])
   })
@@ -106,7 +106,7 @@ describe.each([
     const first = stage.page
     page = first
     await second.goto((await readFile(join(profile, 'address'), 'utf8')).trim())
-    await second.getByRole('heading', { name: 'Hello, Ada Lovelace' }).waitFor()
+    await second.getByRole('heading', { name: 'Hello' }).waitFor()
     odin.mode = 'slow'
     await say(first, 'For both of us')
     await live(first).waitFor()
@@ -126,7 +126,7 @@ describe.each([
       await page.getByLabel('Your key').fill(KEY)
       await page.getByRole('button', { name: 'Sign in' }).click()
     }
-    await page.getByRole('heading', { name: 'Hello, Ada Lovelace' }).waitFor()
+    await page.getByRole('heading', { name: 'Hello' }).waitFor()
     await page.getByRole('navigation', { name: 'Apps' }).getByRole('button', { name: 'Chats' }).click()
     const chats = page.getByRole('navigation', { name: 'Chats' })
     await chats.getByRole('button', { name: /What happens to my chats/ }).click()
@@ -135,8 +135,8 @@ describe.each([
     await page.getByText('Stopped', { exact: true }).first().waitFor()
   })
 
-  test('the settings say who is signed in and what was used', async () => {
-    await page.getByRole('button', { name: 'Ada Lovelace' }).click()
+  test('the settings say where the person is signed in and what was used', async () => {
+    await page.getByRole('button', { name: 'Account' }).click()
     await page.getByText('$31.87').waitFor()
     await page.getByText('63% used').waitFor()
     await page.getByText(name === 'electron' ? 'Kept in the keychain of this computer' : /Kept until Rookery closes/).waitFor()
@@ -211,7 +211,7 @@ describe.each([
     odin.mode = 'answer'
     await page.getByLabel('Your key').fill(KEY)
     await page.getByRole('button', { name: 'Sign in' }).click()
-    await page.getByRole('heading', { name: 'Hello, Ada Lovelace' }).waitFor()
+    await page.getByRole('heading', { name: 'Hello' }).waitFor()
   })
 
   test('every page fits one narrow column, with no text under 12 px', async () => {

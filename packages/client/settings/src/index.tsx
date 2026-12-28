@@ -60,7 +60,7 @@ export function apply(ctx: Context) {
           {odin.signedIn ? (
             <>
               <dl className="flex flex-col gap-3">
-                <Fact label="Name">{odin.me?.name}</Fact>
+                {odin.me && <Fact label="Name">{odin.me.name}</Fact>}
                 <Fact label="Organization">{odin.brand?.name}</Fact>
                 <Fact label="Odin">{odin.address}</Fact>
                 <Fact label="Key">{odin.kept ? 'Kept in the keychain of this computer' : 'Kept until Rookery closes. No keychain was found here.'}</Fact>
@@ -93,7 +93,7 @@ export function apply(ctx: Context) {
     if (!odin?.signedIn) return null
     return (
       <Button variant="quiet" icon={<UserRound aria-hidden className="size-4" />} onClick={() => layout.go('settings')}>
-        {odin.me?.name ?? 'You'}
+        {odin.me?.name ?? 'Account'}
       </Button>
     )
   }

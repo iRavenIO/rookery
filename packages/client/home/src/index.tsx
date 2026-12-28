@@ -54,7 +54,7 @@ export function apply(ctx: Context) {
         <div className="mx-auto flex w-full max-w-(--width-column) grow flex-col gap-7 px-4 py-7">
           <div className="flex flex-col items-center gap-1 text-center">
             <p className="text-text-3">{today()}</p>
-            <h1 className="font-display text-number font-bold wrap-anywhere">{odin?.me ? `Hello, ${odin.me.name}` : 'Home'}</h1>
+            <h1 className="font-display text-number font-bold wrap-anywhere">{odin?.me ? `Hello, ${odin.me.name}` : 'Hello'}</h1>
           </div>
           <nav aria-label="Apps" className="flex flex-wrap justify-center gap-6">
             {tiles.map(({ id, label, icon, tint, page }) => (

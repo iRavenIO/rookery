@@ -1,4 +1,4 @@
-import { raw, type Odin } from '@iraven/odin'
+import { OdinError, raw, type Odin } from '@iraven/odin'
 import { Context, EventEmitter, Service } from 'cordis'
 import { schemas, type Brand, type OdinState } from '@iraven/rookery-contract'
 import { LinkError } from '@iraven/rookery-host-link'
@@ -127,7 +127,7 @@ export class OdinService extends Service {
       throw error
     }
     try {
-      this.about.me = await who(taken.client)
+      this.about = named(this.about, await who(taken.client))
     } catch (error) {
       await way.forget()
       const failure = read(error)
@@ -189,7 +189,7 @@ export class OdinService extends Service {
   private async refresh() {
     try {
       const me = await this.use(who)
-      this.about = { ...this.about, me }
+      this.about = named(this.about, me)
       const { address: at } = this.about
       if (at) this.about = { ...this.about, brand: await brandAt(at) }
       await this.changed(true)
@@ -222,9 +222,31 @@ export class OdinService extends Service {
   }
 }
 
-const who = async (client: Odin) => {
-  const { id = '', display_name, email } = await raw.heimdall.showMe(client.http, { signal: AbortSignal.timeout(10_000) })
-  return { id, name: display_name || email || 'You' }
+type Me = NonNullable<Kept['me']>
+
+/**
+ * Whose credential this is. Heimdall tells it to a signed-in person and refuses a key of the person's own, so such a key
+ * is proved at the models, which it is for, and stays without a name.
+ */
+async function who(client: Odin): Promise<Me | undefined> {
+  const soon = () => ({ signal: AbortSignal.timeout(10_000) })
+  try {
+    const { id = '', display_name, email } = await raw.heimdall.showMe(client.http, soon())
+    return { id, name: display_name || email || 'You' }
+  } catch (error) {
+    if (!(error instanceof OdinError) || error.status !== 403) throw error
+  }
+  try {
+    await raw.huginn.listUsableModels(client.http, soon())
+    return undefined
+  } catch (error) {
+    if (!(error instanceof OdinError) || error.status !== 403) throw error
+    throw new OdinFailure({ code: 'refused', message: 'This key may not call models. Make one with the scope huginn.call.' })
+  }
+}
+
+function named({ me: _, ...rest }: Kept, me: Me | undefined): Kept {
+  return { ...rest, ...(me && { me }) }
 }
 
 /** The origin and path of an installation, from what a person typed. */

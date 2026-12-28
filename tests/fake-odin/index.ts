@@ -9,6 +9,10 @@ export interface FakeOdin {
   mode: Mode
   /** False: the key was revoked, for every route. */
   keyWorks: boolean
+  /** False, as Heimdall is today: `GET /heimdall/v1/me` refuses a key of the person's own. */
+  tellsWho: boolean
+  /** False: the key was made without `huginn.call`. */
+  mayCall: boolean
   /** The bodies the chat route was given. */
   asked: { model: string; messages: { role: string; content: string }[]; stream: boolean }[]
   /** How many answers the caller left before their end. */
@@ -82,6 +86,7 @@ export async function fakeOdin(port = 0): Promise<FakeOdin> {
     const known = ['GET /heimdall/v1/me', 'GET /huginn/v1/models', 'GET /huginn/v1/usage/me', 'POST /huginn/v1/chat/completions']
     if (!known.includes(route)) return void error(res, 404, 'not_found', 'There is nothing here.')
     if (!withKey || !odin.keyWorks) return void error(res, 401, 'invalid_key', 'The key is unknown, revoked or expired.')
+    if (route === known[0] ? !odin.tellsWho : !odin.mayCall) return void error(res, 403, 'forbidden', 'You may not do this.')
     if (route === known[0]) {
       return void json(res, 200, {
         id: 'usr_ada', email: 'ada@example.org', email_verified: true, display_name: 'Ada Lovelace', locale: null, role: 'member', rights: [],
@@ -109,6 +114,8 @@ export async function fakeOdin(port = 0): Promise<FakeOdin> {
     url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     mode: 'answer',
     keyWorks: true,
+    tellsWho: false,
+    mayCall: true,
     asked: [],
     left: 0,
     calls: [],

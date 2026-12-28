@@ -43,6 +43,7 @@ export interface Brand {
 export interface OdinState {
   address?: string
   brand?: Brand
+  /** Absent while Odin does not say whose credential it is, as with a key. */
   me?: { id: string; name: string }
   signedIn: boolean
   /** False when the credential is lost as soon as this Host ends. */
