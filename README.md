@@ -12,7 +12,8 @@ Nothing is built yet. This repository holds the design.
 
 ## Read
 
-[The system design](docs/system-design.md), draft 2 of 28 December 2026. Its first section lists the decisions that are still open, and its last section is a review of the draft itself.
+- [The system design](docs/system-design.md), draft 2 of 28 December 2026. Its first section lists the decisions that are still open, and its last section is a review of the draft itself.
+- [Meetings that listen](docs/meetings.md): how Rookery follows a meeting with a Skein flow.
 
 ## State
 
