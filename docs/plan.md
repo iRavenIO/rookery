@@ -7,7 +7,7 @@ Rules that hold in every phase:
 1. An Electron app, cordis on both sides, and nothing but plugins.
 2. What Odin or Skein owns is taken from them and never built here.
 3. An agent is a plugin. The kernel gives the parts (the session log, model calls, tools, context, memory, helpers) as services, and an agent of any shape puts them together.
-4. Before a part of the loop is written, the same part is read in two or three strong harnesses, and what was learned is written down with file and version.
+4. Before a part of the loop is written, the same part is read in two or three strong harnesses, and what was learned is written down with file and version. Pi Roam is read each time: it is the nearest to Rookery ([what was learned so far](research/pi-roam.md)).
 
 ## Phase 0: proofs
 
